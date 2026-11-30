@@ -1,0 +1,5 @@
+export(LearnerClassifElm)
+importFrom(elmNNRcpp, elm)
+importFrom(mlr3, LearnerClassif)
+importFrom(paradox, ps)
+importFrom(R6, R6Class)

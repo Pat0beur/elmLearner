@@ -1,0 +1,23 @@
+Package: elmLearner
+Type: Package
+Title: Extreme Learning Machine Classifier for mlr3
+Version: 0.1.0
+Authors@R: person("Julien", "Bougues", email = "julien.bougues@usherbrooke.ca",
+    role = c("aut", "cre"))
+Description: Classif Learner for the Extreme Learning Machine (ELM),
+    implemented in the elmNNRcpp package.
+License: GPL-3
+Encoding: UTF-8
+Imports:
+    elmNNRcpp,
+    mlr3,
+    paradox,
+    R6
+Suggests:
+    ggplot2,
+    litedown,
+    mlr3learners,
+    mlr3tuning,
+    testthat
+VignetteBuilder: litedown
+Config/roxygen2/version: 8.1.1

@@ -1,0 +1,62 @@
+---
+vignette: >
+  %\VignetteIndexEntry{Benchmark}
+  %\VignetteEngine{litedown::vignette}
+  %\VignetteEncoding{UTF-8}
+---
+
+# Benchmark of the elmLearner package
+
+This vignette shows how the `elmLearner` classification learner
+(`classif.elm`) compares to reference learners on two mlr3 tasks, with a
+5-fold cross-validation.
+
+## Data
+
+We use the `iris` and `sonar` tasks from `mlr3`.
+
+## Benchmark
+
+We compare `classif.elm` with the `classif.featureless` baseline, the
+`classif.cv_glmnet` linear model, and the k-nearest neighbors with `k`
+tuned in 1..30.
+
+```{r}
+library(mlr3)
+library(mlr3learners)
+library(mlr3tuning)
+library(elmLearner)
+library(ggplot2)
+
+tasks = list(mlr3::tsk("iris"), mlr3::tsk("sonar"))
+learners = list(
+  elmLearner::LearnerClassifElm$new(),
+  mlr3::lrn("classif.featureless"),
+  mlr3::lrn("classif.cv_glmnet"),
+  mlr3tuning::auto_tuner(
+    tuner = mlr3tuning::tnr("grid_search", resolution = 30),
+    learner = mlr3::lrn("classif.kknn"),
+    resampling = mlr3::rsmp("cv", folds = 3),
+    measure = mlr3::msr("classif.ce"),
+    search_space = paradox::ps(k = paradox::p_int(1, 30)),
+    terminator = mlr3tuning::trm("evals", n_evals = 30)
+  )
+)
+design = mlr3::benchmark_grid(tasks, learners, mlr3::rsmp("cv", folds = 5))
+bmr = mlr3::benchmark(design)
+res = bmr$score(mlr3::msr("classif.ce"))
+```
+
+## Results
+
+The figure below shows, for each task and each algorithm, the prediction
+error rate on each cross-validation fold.
+
+```{r}
+p = ggplot(res, aes(x = classif.ce, y = learner_id)) +
+  geom_point() +
+  facet_grid(task_id ~ .) +
+  labs(x = "Prediction error rate", y = "Algorithm") +
+  theme_bw()
+p
+```

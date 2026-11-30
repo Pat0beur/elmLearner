@@ -1,0 +1,16 @@
+# R
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user
+*.Rproj
+
+# build
+*.Rcheck/
+*.tar.gz
+
+# renv (dev only - not part of the package)
+renv/
+renv.lock
+.Rprofile
+renv-install.log

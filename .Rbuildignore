@@ -1,0 +1,9 @@
+^\.github$
+^renv$
+^renv\.lock$
+^\.Rproj\.user$
+^\.Rprofile$
+^\.gitignore$
+^\.Rhistory$
+^\.RData$
+^benchmark$
